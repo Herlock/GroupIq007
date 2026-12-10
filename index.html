@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Команда мечты | Список людей</title>
+    <!-- Подключаем шрифт для красоты -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Базовые настройки */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            color: #333;
+        }
+
+        /* Контейнер для всего контента */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px); /* Эффект матового стекла */
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            width: 100%;
+            max-width: 800px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Заголовок */
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-weight: 400;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Стили для карточек людей */
+        .people-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .person {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem 1.5rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        /* Эффект при наведении на карточку */
+        .person:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+            border-color: #6e8efb;
+        }
+
+        /* Аватарка */
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1.5rem;
+            border: 3px solid #f0f4ff;
+            transition: border-color 0.3s ease;
+        }
+
+        .person:hover .avatar {
+            border-color: #6e8efb;
+        }
+
+        /* Информация о человеке */
+        .info {
+            flex: 1;
+        }
+
+        .name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #2d2d2d;
+        }
+
+        .role {
+            font-size: 0.95rem;
+            color: #777;
+            font-weight: 400;
+        }
+
+        /* Иконка действия (стрелка) */
+        .arrow {
+            color: #bbb;
+            font-size: 1.5rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .person:hover .arrow {
+            color: #6e8efb;
+            transform: translateX(5px);
+        }
+
+        /* Стили для футера */
+        .footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .person {
+                padding: 1rem;
+            }
+            .avatar {
+                width: 50px;
+                height: 50px;
+                margin-right: 1rem;
+            }
+            .name {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Наша команда</h1>
+        <p class="subtitle">Люди, которые делают этот мир лучше</p>
+
+        <ul class="people-list">
+            <!-- Человек 1 -->
+            <li class="person" onclick="alert('Вы выбрали Алексея Иванова')">
+                <img src="https://i.pravatar.cc/150?img=11" alt="Алексей Иванов" class="avatar">
+                <div class="info">
+                    <div class="name">Алексей Иванов</div>
+                    <div class="role">Frontend-разработчик</div>
+                </div>
+                <div class="arrow">→</div>
+            </li>
+
+            <!-- Человек 2 -->
+            <li class="person" onclick="alert('Вы выбрали Марию Петрову')">
+                <img src="https://i.pravatar.cc/150?img=5" alt="Мария Петрова" class="avatar">
+                <div class="info">
+                    <div class="name">Мария Петрова</div>
+                    <div class="role">Дизайнер интерфейсов</div>
+                </div>
+                <div class="arrow">→</div>
+            </li>
+
+            <!-- Человек 3 -->
+            <li class="person" onclick="alert('Вы выбрали Дмитрия Соколова')">
+                <img src="https://i.pravatar.cc/150?img=3" alt="Дмитрий Соколов" class="avatar">
+                <div class="info">
+                    <div class="name">Дмитрий Соколов</div>
+                    <div class="role">Backend-разработчик</div>
+                </div>
+                <div class="arrow">→</div>
+            </li>
+
+            <!-- Человек 4 -->
+            <li class="person" onclick="alert('Вы выбрали Елену Смирнову')">
+                <img src="https://i.pravatar.cc/150?img=9" alt="Елена Смирнова" class="avatar">
+                <div class="info">
+                    <div class="name">Елена Смирнова</div>
+                    <div class="role">Менеджер проектов</div>
+                </div>
+                <div class="arrow">→</div>
+            </li>
+
+            <!-- Человек 5 -->
+            <li class="person" onclick="alert('Вы выбрали Артема Кузнецова')">
+                <img src="https://i.pravatar.cc/150?img=12" alt="Артем Кузнецов" class="avatar">
+                <div class="info">
+                    <div class="name">Артем Кузнецов</div>
+                    <div class="role">QA-инженер</div>
+                </div>
+                <div class="arrow">→</div>
+            </li>
+        </ul>
+
+        <div class="footer">
+            Нажмите на карточку, чтобы взаимодействовать
+        </div>
+    </div>
+
+</body>
+</html>
